@@ -1,601 +1,250 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="description" content="Image2Garment: Simulation-ready Garments from a Single Image">
-  <meta name="keywords" content="Image2Garment, Garment Simulation">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Image2Garment: Simulation-ready Garments from a Single Image</title>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
-  <style>
-    /* 5-column comparison grid (input + 4 methods) */
-    .comparison-grid-5,
-    .comparison-row-5 {
-      display: grid;
-      grid-template-columns: repeat(5, 190px);
-      gap: 12px;
-      justify-content: center;
-      align-items: center;
-      row-gap: 16px;
-    }
-
-    .comparison-grid-5 {
-      margin-bottom: 20px;
-    }
-
-    .comparison-row-5 {
-      margin-bottom: 24px;
-    }
-
-    .comparison-grid-5 .label {
-      text-align: center;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .comparison-row-5 video {
-      width: 190px;
-      height: 190px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: #fff;
-    }
-
-    .static-container-5 {
-      width: 190px;
-      height: 190px;
-      overflow: hidden;
-      border-radius: 10px;
-      background: #fff;
-      position: relative;
-    }
-
-    .static-container-5 img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .comparison-grid-4,
-    .comparison-row-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 190px);
-      gap: 12px;
-      justify-content: center;
-      align-items: center;
-      row-gap: 16px;
-    }
-
-    .comparison-grid-4 { margin-bottom: 20px; }
-    .comparison-row-4 { margin-bottom: 24px; }
-
-    .comparison-grid-4 .label {
-      text-align: center;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .comparison-row-4 video {
-      width: 190px;
-      height: 190px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: #fff;
-    }
-
-    .metrics-table td,
-    .metrics-table th {
-      text-align: center;
-      vertical-align: middle;
-    }
-
-    .metrics-table .best {
-      font-weight: 700;
-    }
-    .no-result {
-      width: 190px;
-      height: 190px;
-      border-radius: 10px;
-      background: #f4f4f6;
-      border: 1px dashed #cfcfd6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 12px;
-      line-height: 1.35;
-      color: #8a8a93;
-      padding: 0 10px;
-    }
-  </style>
-  <style>
-    .wild-missing {
-      display: flex; align-items: center; justify-content: center; height: 100%;
-      min-height: 120px; border: 1px dashed #c8ccd0; border-radius: 4px;
-      color: #8a9096; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image2Garment — Simulation-Ready Garment Generation from a Single Image</title>
+<meta name="description" content="Image2Garment predicts a sewing pattern and 18 fabric parameters from one image. Explore simulations, experiments and datasets from our 3DV 2027 paper.">
+<link rel="icon" href="assets/garment-frame.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cinema.css">
+<script src="site.js" defer></script>
+<script src="cinema.js" defer></script>
 </head>
-
 <body>
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Image2Garment: Simulation-ready Garment Generation from a Single
-              Image</h1>
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <a href="https://selim-emir-can.github.io/">Selim Emir Can</a><sup>*,1</sup>,</span>
-              <span class="author-block">
-                <a href="https://janackermann.info">Jan Ackermann</a><sup>*,1</sup>,</span>
-              <span class="author-block">
-                <a href="https://georgenakayama.github.io/">George Nakayama</a><sup>1</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://ruofanliu0129.github.io/Resume/">Ruofan Liu</a><sup>3,1</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://wutong16.github.io/">Tong Wu</a><sup>1</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://y-zheng18.github.io/">Yang Zheng</a><sup>1</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://hbertiche.github.io/">Hugues Bertiche</a><sup>2</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://mlchai.com/">Menglei Chai</a><sup>2</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://thabobeeler.com/">Thabo Beeler</a><sup>2</sup>,
-              </span>
-              <span class="author-block">
-                <a href="https://stanford.edu/~gordonwz/">Gordon Wetzstein</a><sup>1</sup>
-              </span>
-            </div>
-
-            <!-- <div class="has-text-weight-bold" style="font-size: 1.5rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">
-            </div> -->
-
-            <div class="is-size-5 publication-authors">
-              <span class="author-block"><sup>1</sup>Stanford</span>
-              <span class="author-block"><sup>2</sup>Google</span>
-              <span class="author-block"><sup>3</sup>Institute of Science Tokyo</span>
-            </div>
-
-            <div class="column has-text-centered">
-              <div class="publication-links">
-                <!-- PDF Link. -->
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2601.09658" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                    </span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-                <!-- Code Link. -->
-                <span class="link-block">
-                  <a href="https://github.com/image2garment/Image2Garment" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-                <!-- Dataset Link. -->
-                <span class="link-block">
-                  <a href="https://huggingface.co/image2garment/Image2Garment" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="far fa-images"></i>
-                    </span>
-                    <span>Data &amp; Models</span>
-                  </a>
-                </span>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column is-full-width">
-          <img src="./static/images/teaser_v2.png" alt="Method Teaser" />
-
-          <div class="content has-text-justified">
-            <p>
-              Our method enables generation of simulation-ready garments from a single image.
-              We obtain both the garment geometry represented by a 3D mesh and the physical parameters required for
-              simulation. With these we can animate the garment in a simulator showing it interacting with the
-              environment in a realistic manner. Our prediction is optimization-free and can be computed in seconds.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <!-- Abstract. -->
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>Recovering a simulation-ready garment from one image requires both its sewing-pattern geometry
-              and the physical parameters governing its motion. Existing methods either rely on controlled
-              multi-view capture and iterative inverse simulation or recover geometry without usable fabric
-              physics. We introduce Image2Garment, a feed-forward framework with two complementary branches.
-              The geometry branch fine-tunes an image-conditioned GarmentParticles model on geometry-preserving
-              photorealistic adaptations of synthetic renders. The physics branch uses Qwen3.5-9B to infer
-              dominant material, structure, and fabric family from a target-aware crop, then maps this semantic
-              bottleneck to simulator parameters with TabPFN and measured FabriPhys data.</p>
-            <p>We additionally introduce FabriCue for visual fabric-attribute learning, FabriPhys for
-              attribute-to-physics estimation, and SMS for controlled dynamic evaluation. Geometry adaptation
-              reduces 3D Chamfer error by 41.9%; our attribute model reaches 39.83% joint exact match; and the
-              complete system reduces average simulation Chamfer distance from 67.39 and 117.40 for augmented
-              single-image baselines to 34.59. Together, these components enable physically grounded garment
-              reconstruction without paired image&ndash;physics data or per-garment inverse optimization.</p>
-          </div>
-        </div>
-      </div>
-  </section>
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3">Method</h2>
-          <a href="./static/images/Pipeline_2col_updated_crop_v2.pdf" target="_blank" rel="noopener">
-            <img src="./static/images/method_overview_updated.png" alt="Method overview: image-to-garment geometry reconstruction and fabric attribute estimation for physics-based simulation" />
-          </a>
-
-          <div class="content has-text-justified">
-            <p>
-              Two complementary branches process a single image. The geometry branch reconstructs a sewing
-              pattern with an adapted image-conditioned GarmentParticles <a href="#ref3">[3]</a> model,
-              fine-tuned on geometry-preserving photorealistic adaptations of synthetic renders. In parallel,
-              the physics branch extracts a target-aware garment crop, predicts the dominant material,
-              structure, and fabric family with a fine-tuned Qwen3.5-9B, and maps these attributes to
-              simulator physics parameters with TabPFN trained on measured FabriPhys data. The two outputs
-              are combined only for the final garment simulation.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="section" id="comparisons">
-    <div class="container is-max-desktop">
-      <!-- Qualitative Comparison. -->
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-3">Baseline Comparisons (Simulations)</h2>
-
-          <!-- labels -->
-          <div class="comparison-grid-5">
-            <div class="label">Input Frame</div>
-            <div class="label">AIpparel* <a href="#ref1">[1]</a></div>
-            <div class="label">ChatGarment* <a href="#ref2">[2]</a></div>
-            <div class="label">Image2Garment (ours)</div>
-            <div class="label">Ground Truth</div>
-          </div>
-
-          <div class="comparison-row-5">
-            <div class="static-container-5">
-              <img class="zoomable" src="figures/input_jj_row040.png" alt="Static Input">
-            </div>
-            <video autoplay loop muted playsinline src="videos/baselines/jj_row040_aipparel.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/jj_row040_chatgarment.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/jj_row040_ours.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/jj_row040_gt.mp4"></video>
-          </div>
-
-          <div class="comparison-row-5">
-            <div class="static-container-5">
-              <img class="zoomable" src="figures/input_joy_row069.png" alt="Static Input">
-            </div>
-            <video autoplay loop muted playsinline src="videos/baselines/joy_row069_aipparel.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/joy_row069_chatgarment.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/joy_row069_ours.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/joy_row069_gt.mp4"></video>
-          </div>
-
-          <div class="comparison-row-5">
-            <div class="static-container-5">
-              <img class="zoomable" src="figures/input_joy_row056.png" alt="Static Input">
-            </div>
-            <video autoplay loop muted playsinline src="videos/baselines/joy_row056_aipparel.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/joy_row056_chatgarment.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/joy_row056_ours.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/joy_row056_gt.mp4"></video>
-          </div>
-
-          <div class="comparison-row-5">
-            <div class="static-container-5">
-              <img class="zoomable" src="figures/input_hit_row006.png" alt="Static Input">
-            </div>
-            <video autoplay loop muted playsinline src="videos/baselines/hit_row006_aipparel.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/hit_row006_chatgarment.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/hit_row006_ours.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/hit_row006_gt.mp4"></video>
-          </div>
-
-                    <div class="comparison-row-5">
-            <div class="static-container-5">
-              <img class="zoomable" src="figures/input_hit_row134.png" alt="Static Input">
-            </div>
-            <video autoplay loop muted playsinline src="videos/baselines/hit_row134_aipparel.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/hit_row134_chatgarment.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/hit_row134_ours.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/baselines/hit_row134_gt.mp4"></video>
-          </div>
-          <h4><em>AIpparel* and ChatGarment* predict geometry only; they are simulated with the
-              <u>most-common-material physics parameters</u>. Image2Garment uses <u>our estimated geometry and
-                estimated physics parameters</u>. Ground Truth is the ground-truth geometry simulated with the
-              ground-truth physics parameters.</em></h4>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-
-  <section class="section" id="ablation">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column is-full-width has-text-centered">
-          <h2 class="title is-3">Physics Parameter Ablation</h2>
-
-          <div class="comparison-grid-4">
-            <div class="label">Input Frame</div>
-            <div class="label">Most-Common-Material Params</div>
-            <div class="label">Our Estimated Params</div>
-            <div class="label">Ground Truth</div>
-          </div>
-
-          <div class="comparison-row-4">
-            <div class="static-container-5">
-              <img class="zoomable" src="figures/input_jj_row040.png" alt="Static Input">
-            </div>
-            <video autoplay loop muted playsinline src="videos/ablation/jj_row040_mc.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/ablation/jj_row040_estimated.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/ablation/jj_row040_gt.mp4"></video>
-          </div>
-
-          <div class="comparison-row-4">
-            <div class="static-container-5">
-              <img class="zoomable" src="figures/input_jj_row020.png" alt="Static Input">
-            </div>
-            <video autoplay loop muted playsinline src="videos/ablation/jj_row020_mc.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/ablation/jj_row020_estimated.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/ablation/jj_row020_gt.mp4"></video>
-          </div>
-
-          <div class="comparison-row-4">
-            <div class="static-container-5">
-              <img class="zoomable" src="figures/input_joy_row069.png" alt="Static Input">
-            </div>
-            <video autoplay loop muted playsinline src="videos/ablation/joy_row069_mc.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/ablation/joy_row069_estimated.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/ablation/joy_row069_gt.mp4"></video>
-          </div>
-
-          <div class="comparison-row-4">
-            <div class="static-container-5">
-              <img class="zoomable" src="figures/input_joy_row033.png" alt="Static Input">
-            </div>
-            <video autoplay loop muted playsinline src="videos/ablation/joy_row033_mc.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/ablation/joy_row033_estimated.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/ablation/joy_row033_gt.mp4"></video>
-          </div>
-
-          <div class="comparison-row-4">
-            <div class="static-container-5">
-              <img class="zoomable" src="figures/input_hit_row006.png" alt="Static Input">
-            </div>
-            <video autoplay loop muted playsinline src="videos/ablation/hit_row006_mc.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/ablation/hit_row006_estimated.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/ablation/hit_row006_gt.mp4"></video>
-          </div>
-
-          <div class="comparison-row-4">
-            <div class="static-container-5">
-              <img class="zoomable" src="figures/input_hit_row069.png" alt="Static Input">
-            </div>
-            <video autoplay loop muted playsinline src="videos/ablation/hit_row069_mc.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/ablation/hit_row069_estimated.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/ablation/hit_row069_gt.mp4"></video>
-          </div>
-          <h4><em>All columns use the <u>ground-truth garment geometry</u>; only the physics parameters differ.</em>
-          </h4>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-
-  <section class="section" id="inthewild">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column is-full-width has-text-centered">
-          <h2 class="title is-3">In the Wild</h2>
-          <h4><em>Garments reconstructed from a single frame of an ordinary internet video, then
-              simulated on the motion recovered from that same video. Each row plays against its
-              source clip at matching length and speed.</em></h4>
-
-          <!-- labels -->
-          <div class="comparison-grid-4">
-            <div class="label">Source Video</div>
-            <div class="label">AIpparel* <a href="#ref1">[1]</a></div>
-            <div class="label">ChatGarment* <a href="#ref2">[2]</a></div>
-            <div class="label">Image2Garment (ours)</div>
-          </div>
-
-          <div class="comparison-row-4">
-            <video autoplay loop muted playsinline src="videos/wild/jumping_source.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/wild/jumping_aipparel.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/wild/jumping_chatgarment.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/wild/jumping_ours.mp4"></video>
-          </div>
-
-          <div class="comparison-row-4">
-            <video autoplay loop muted playsinline src="videos/wild/lalaland_source.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/wild/lalaland_aipparel.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/wild/lalaland_chatgarment.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/wild/lalaland_ours.mp4"></video>
-          </div>
-
-          <div class="comparison-row-4">
-            <video autoplay loop muted playsinline src="videos/wild/turkishspin_source.mp4"></video>
-            <div class="static-container-5"><span class="wild-missing">no reconstruction</span></div>
-            <video autoplay loop muted playsinline src="videos/wild/turkishspin_chatgarment.mp4"></video>
-            <video autoplay loop muted playsinline src="videos/wild/turkishspin_ours.mp4"></video>
-          </div>
-
-          <h4><em>AIpparel* and ChatGarment* predict geometry only; they are simulated with the
-              <u>most-common-material physics parameters</u>. Image2Garment uses <u>our estimated
-                geometry and estimated physics parameters</u>. AIpparel produces no garment for the
-              third example.</em></h4>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="references">
-    <div class="columns is-centered">
-
-      <div class="column is-half">
-        <h2 class="title is-3">References</h2>
-        <div class="reference-list">
-          <div class="reference-item" id="ref1">
-            <span class="ref-index">[1]</span>
-            <span class="ref-text">Nakayama Kiyohiro, et al. "AIpparel: A Multimodal Foundation Model for Digital
-              Garments."
-              <em>Proceedings of the Computer Vision and Pattern Recognition Conference.</em> 2025.</span>
-          </div>
-
-          <div class="reference-item" id="ref2">
-            <span class="ref-index">[2]</span>
-            <span class="ref-text">Bian Siyuan, et al. "Chatgarment: Garment estimation, generation and editing via
-              large
-              language models." <em>Proceedings of the Computer Vision and Pattern Recognition Conference.</em>
-              2025.</span>
-          </div>
-        </div>
-
-          <div class="reference-item" id="ref3">
-            <span class="ref-index">[3]</span>
-            <span class="ref-text">Nakayama Kiyohiro, et al. "Garment Particles: A 2D&ndash;3D Symmetric
-              Garment Representation for Generation and Editing." <em>SIGGRAPH Conference Papers.</em>
-              2026.</span>
-          </div>
-      </div>
-  </section>
-
-  <script>
-    // Row-synced playback that stays light with many videos on the page:
-    // - a row only plays while it is on screen (off-screen rows are paused);
-    // - native loop is disabled and the whole row restarts together when its
-    //   first video ends, so loops never drift;
-    // - a slow watchdog fixes only real drift (decode hiccups), instead of
-    //   seeking every video at every loop boundary.
-    document.addEventListener('DOMContentLoaded', function () {
-      var groups = [];
-      document.querySelectorAll('.comparison-row-5, .comparison-row-4, .comparison-row-3').forEach(function (row) {
-        var vids = Array.prototype.slice.call(row.querySelectorAll('video'));
-        if (vids.length < 2) return;
-        vids.forEach(function (v) {
-          v.removeAttribute('autoplay');
-          v.removeAttribute('loop');
-          v.muted = true;
-          v.pause();
-        });
-        var g = { vids: vids, master: vids[0], visible: false };
-        g.master.addEventListener('ended', function () { restart(g); });
-        vids.forEach(function (v) {
-          v.addEventListener('canplaythrough', function () { maybeStart(g); });
-        });
-        groups.push(g);
-        row.__group = g;
-      });
-
-      function restart(g) {
-        if (!g.visible) return;
-        g.vids.forEach(function (v) { v.currentTime = 0; });
-        g.vids.forEach(function (v) { v.play(); });
-      }
-      function maybeStart(g) {
-        if (!g.visible || !g.master.paused) return;
-        if (g.vids.every(function (v) { return v.readyState >= 3; })) restart(g);
-      }
-
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          var g = e.target.__group;
-          if (!g) return;
-          g.visible = e.isIntersecting;
-          if (g.visible) maybeStart(g);
-          else g.vids.forEach(function (v) { v.pause(); });
-        });
-      }, { threshold: 0.15 });
-      document.querySelectorAll('.comparison-row-5, .comparison-row-4, .comparison-row-3').forEach(function (row) {
-        if (row.__group) io.observe(row);
-      });
-
-      setInterval(function () {
-        groups.forEach(function (g) {
-          if (!g.visible || g.master.paused || g.master.currentTime < 0.5) return;
-          if (g.master.duration - g.master.currentTime < 0.5) return;   // skip loop boundary
-          g.vids.slice(1).forEach(function (v) {
-            if (Math.abs(v.currentTime - g.master.currentTime) > 0.2) {
-              v.currentTime = g.master.currentTime;
-            }
-          });
-        });
-      }, 2000);
-    });
-  </script>
-
-  <footer class="footer">
-
-    <div class="columns is-centered">
-      <div class="content">
-        <p>
-          The website template is borrowed from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
-        </p>
-      </div>
-    </div>
-  </footer>
-
-</body>
-
-</html>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v5h5M9 12h6M9 16h6"/></symbol>
+<symbol id="quote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 18v-6c0-4 3-7 8-8v3c-2 .6-3.4 2.1-3.6 4H10v7zm12 0v-6c0-4 3-7 8-8v3c-2 .6-3.4 2.1-3.6 4H22v7z"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3.2"/><path d="M3.5 5v14c0 4.2 17 4.2 17 0V5M3.5 12c0 4.2 17 4.2 17 0"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+<symbol id="collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5M9 20v-5H4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar wrap">
+<a class="brand" href="#top" aria-label="Image2Garment"><span>Image<span class="brandNumber">2</span>Garment</span></a>
+<nav id="nav" aria-label="Page sections"><a href="#overview">Overview</a><a href="#fabric-physics">Physics</a><a href="#comparisons">Videos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#datasets">Datasets</a></nav>
+<a class="cite-link" href="#citation"><svg><use href="#quote"/></svg>Cite</a>
+<button class="mobile" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+</div></header>
+<div id="top"></div>
+<main id="main">
+<section id="overview" class="opening" aria-label="Project overview">
+<div id="reel">
+<div class="duet">
+<div class="reference"><video muted loop playsinline preload="auto" poster="figures/input_wild_lalaland.png" aria-label="Source video"></video><img id="stillFrame" src="figures/input_wild_lalaland.png" alt="Yellow dress input frame" hidden><span class="frameSwitch" role="group" aria-label="Reference view"><button id="movieMode" aria-pressed="true">Source video</button><button id="photoMode" aria-pressed="false">Input frame</button></span></div>
+<div class="simulation"><video muted loop playsinline preload="auto" aria-label="Simulated garment"></video><span>Simulation</span></div>
+</div>
+<div class="fade"></div>
+<div class="heroTitles">
+<div class="venue">3DV 2027</div>
+<h1>Image<i>2</i>Garment</h1>
+<p class="title">Simulation-Ready Garment Generation from a Single Image</p>
+<div class="resources">
+<a class="pill ink" href="https://arxiv.org/pdf/2601.09658" target="_blank" rel="noopener"><svg><use href="#file"/></svg>Paper PDF</a>
+<a class="pill" href="https://arxiv.org/abs/2601.09658" target="_blank" rel="noopener" title="Earlier preprint">arXiv <svg><use href="#out"/></svg></a>
+<a class="pill" href="https://github.com/image2garment/Image2Garment" target="_blank" rel="noopener"><svg><use href="#code"/></svg>Code</a>
+<a class="pill" href="https://huggingface.co/image2garment/Image2Garment" target="_blank" rel="noopener"><svg><use href="#data"/></svg>Data &amp; Models</a>
+</div>
+</div>
+<div class="reelBar">
+<div id="looks" role="group" aria-label="Choose an input frame">
+<button data-id="lalaland" aria-label="Yellow dress" aria-pressed="true"><img src="figures/input_wild_lalaland.png" alt=""></button>
+<button data-id="turkishspin" aria-label="White robe" aria-pressed="false"><img src="figures/input_wild_turkishspin.png" alt=""></button>
+<button data-id="jumping" aria-label="Blue skirt" aria-pressed="false"><img src="figures/input_wild_jumping.png" alt=""></button>
+</div>
+<a href="#paper" class="below" aria-label="Scroll to authors and paper overview"><svg><use href="#arrow"/></svg></a>
+<div class="reelTools">
+<button id="reelPlay" aria-label="Play comparison"><svg><use href="#play"/></svg></button>
+<button id="reelWide" aria-label="Expand comparison"><svg><use href="#expand"/></svg></button>
+</div>
+</div>
+</div>
+<div id="paper" class="wrap credits">
+<p class="reelCaption">For the videos above, we reconstruct each garment from one frame and use the video to recover the wearer’s motion.</p>
+<div class="authors">
+<div><a href="https://selim-emir-can.github.io/">Selim Emir Can<sup>1*</sup></a>
+<a href="https://janackermann.info">Jan Ackermann<sup>1*</sup></a>
+<a href="https://georgenakayama.github.io/">Kiyohiro Nakayama<sup>1</sup></a>
+<a href="https://ruofanliu0129.github.io/Resume/">Ruofan Liu<sup>1,3</sup></a>
+<a href="https://wutong16.github.io/">Tong Wu<sup>1</sup></a></div>
+<div><a href="https://y-zheng18.github.io/">Yang Zheng<sup>1</sup></a>
+<a href="https://hbertiche.github.io/">Hugo Bertiche<sup>2</sup></a>
+<a href="https://mlchai.com/">Menglei Chai<sup>2</sup></a>
+<a href="https://thabobeeler.com/">Thabo Beeler<sup>2</sup></a>
+<a href="https://stanford.edu/~gordonwz/">Gordon Wetzstein<sup>1</sup></a></div>
+</div>
+<p class="affils"><span><sup>1</sup>Stanford University</span><span><sup>2</sup>Google</span><span><sup>3</sup>Institute of Science Tokyo</span><span>* Equal contribution</span></p>
+<figure class="hero-figure">
+<button class="strip" data-zoom="static/images/teaser_v2.png" aria-label="Enlarge the complete paper teaser">
+<span class="model cut"><img src="static/images/teaser_v2.png" alt="Photograph of a person wearing a coral dress" loading="lazy"></span>
+<span class="flow f1"><svg><use href="#arrow"/></svg></span>
+<span class="garment cut"><img src="static/images/teaser_v2.png" alt="Reconstructed coral dress"></span>
+<span class="flow f2"><svg><use href="#arrow"/></svg></span>
+<span class="motion cut"><img src="static/images/teaser_v2.png" alt="Six simulated poses showing how the skirt and sleeves move as the body swings"></span>
+</button>
+<figcaption><span>Input image</span><span>3D garment</span><span>Cloth simulation</span></figcaption>
+</figure>
+<section id="abstract" aria-labelledby="abstractTitle">
+<h2 id="abstractTitle">Abstract</h2>
+<p>Estimating fabric mechanics from a single image is challenging because visually similar fabrics can behave differently and paired image–physics data are scarce. We introduce Image2Garment, a framework that predicts sewing patterns and physical fabric parameters in parallel without per-garment inverse optimization.</p>
+<p>We fine-tune a sewing-pattern generator on photorealistic edits of synthetic renders using the original geometry labels. In parallel, a vision–language model predicts the dominant fiber, fabric structure, and fabric family. A tabular foundation model maps these attributes to 18 simulator parameters. We introduce the I2G-Attributes and I2G-Mechanics datasets and the I2G-Dynamics benchmark for garment simulation.</p>
+<p>Our model achieves the highest accuracy among the evaluated methods on all three fabric attributes. Fine-tuning reduces squared Chamfer distance by 41.9% relative to the original GarmentParticles model on held-out edits. With sewing patterns fixed, our predicted parameters yield more accurate simulations on I2G-Dynamics than either a fixed material or ChatGarment’s predictions.</p>
+</section>
+</div>
+</section>
+<section class="wrap section" id="fabric-physics" aria-labelledby="physicsTitle">
+<div class="eyebrow">Figure 2</div>
+<div class="sectionHead">
+<h2 id="physicsTitle">Why <i>fabric physics</i> matters</h2>
+<div class="tabs" id="fabricModes" role="group" aria-label="Figure 2 comparison view">
+<button data-view="pair" aria-pressed="true">Side by side</button>
+<button data-view="overlay" aria-pressed="false">Overlay</button>
+<button data-view="all" aria-pressed="false">All four</button>
+</div>
+</div>
+<p class="lead">Same skirt, same jump, four sets of fabric parameters. Compare the folds and hemline in the final frame.</p>
+<figure id="fabricDemo" data-view="pair">
+<div id="fabricPair">
+<div class="fabricViews">
+<button class="sample" aria-label="Enlarge left simulation"><img width="491" height="717" src="static/images/fabrics/felt-tshirt.png" alt="Wool fleece" loading="lazy"><span class="magnify"><svg><use href="#expand"/></svg></span></button>
+<button class="sample" aria-label="Enlarge right simulation"><img width="491" height="717" src="static/images/fabrics/polyester-tshirt.png" alt="Polyester twill" loading="lazy"><span class="magnify"><svg><use href="#expand"/></svg></span></button>
+<div id="wipe" hidden>
+<div class="divider"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+<input aria-label="Reveal more of the left simulation" type="range" min="0" max="100" value="50">
+</div>
+</div>
+<div class="picks">
+<div><label><select aria-label="Left fabric"></select><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label><span></span></div>
+<div><label><select aria-label="Right fabric"></select><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label><span></span></div>
+</div>
+</div>
+<div id="fabricGrid" hidden></div>
+<figcaption class="note" id="fabricHint">Choose a fabric on either side or select an image to enlarge it.</figcaption>
+</figure>
+</section>
+<section class="gallery section" id="comparisons">
+<div class="wrap">
+<div class="eyebrow">Qualitative comparisons</div>
+<div class="sectionHead"><h2>Garments in <i>motion</i></h2>
+<div class="tabs" id="groups" role="group" aria-label="Comparison type"><button data-group="comparisons" aria-pressed="true">Methods</button><button id="ablation" data-group="ablation" aria-pressed="false">Physics ablation</button><button id="inthewild" data-group="inthewild" aria-pressed="false">In the wild</button></div></div>
+<p id="description"></p>
+<div id="showcase">
+<div id="comparisonBar">
+<div id="comparisonViews" role="group" aria-label="Comparison view">
+<button data-view="grid" aria-pressed="true"><svg><use href="#grid"/></svg>Grid view</button>
+<button data-view="video" aria-pressed="false"><svg><use href="#play"/></svg>Single view</button>
+<button data-view="paper" aria-pressed="false"><svg><use href="#file"/></svg>Paper figures</button>
+</div>
+<div id="gridTools" hidden><button class="plain" id="gridPlay"></button><select aria-label="Grid playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div>
+</div>
+<div id="exampleNav"><div id="choices" role="group" aria-label="Choose a garment"></div></div>
+<div id="paperView" hidden>
+<div class="paperTools"><select aria-label="Qualitative figure"></select><a class="plain" target="_blank" rel="noopener">Open in PDF <svg><use href="#out"/></svg></a></div>
+<figure><button aria-label="Enlarge figure"><img alt=""><span class="magnify"><svg><use href="#expand"/></svg></span></button><figcaption aria-live="polite"></figcaption></figure>
+</div>
+<div id="viewer"></div>
+</div>
+<p class="note"><span id="explain"></span> <a href="#geometry-ablation">View geometry ablation results</a></p>
+<noscript>Enable JavaScript to play synchronized videos, or see the comparison figures in the <a href="Image2Garment.pdf">paper and supplement</a>.</noscript>
+</div></section>
+<section id="method" class="wrap section">
+<div class="eyebrow">Method</div>
+<h2>Shape and <i>fabric</i> from one image</h2>
+<div class="prose"><p>We fine-tune <a href="#ref3">GarmentParticles</a> on photorealistic edits of synthetic renders to reconstruct sewing patterns from photographs.</p>
+<p>In parallel, we predict fabric attributes from a representative fabric crop and map them to physical parameters. We combine these parameters with the sewing pattern to simulate the garment.</p></div>
+<figure class="pipeline"><button data-zoom="static/images/method_overview_updated.png" aria-label="Enlarge the method diagram"><img loading="lazy" src="static/images/method_overview_updated.png" alt="GarmentParticles reconstructs a sewing pattern. Qwen3.5-9B predicts fabric attributes and TabPFN estimates physical parameters. Both predictions feed the cloth simulator."><span class="magnify"><svg><use href="#expand"/></svg></span></button>
+<figcaption>Image2Garment pipeline <a href="static/images/Pipeline_2col_updated_crop_v2.pdf" target="_blank" rel="noopener">Figure PDF <svg><use href="#out"/></svg></a></figcaption></figure>
+<div class="fabricStory">
+<div><h3>Which fabric belongs to the jacket?</h3>
+<p>When clothes overlap, a crop of the whole outfit can include several fabrics. We locate the jacket and select a patch of its sleeve or front panel, avoiding the shirt underneath.</p>
+<p>Qwen3.5-9B predicts the dominant fiber, structure type, and fabric family. TabPFN maps them to 18 physical parameters using I2G-Mechanics.</p></div>
+<div class="crop"><figure><button data-zoom="assets/crop_pipeline_outerwear_original.jpg"><img loading="lazy" src="assets/crop_pipeline_outerwear_original.jpg" alt="Input photograph of a person in an open jacket"></button><figcaption>Input</figcaption></figure>
+<figure><button data-zoom="assets/crop_pipeline_outerwear_overlay.jpg"><img loading="lazy" src="assets/crop_pipeline_outerwear_overlay.jpg" alt="Segmentation of the jacket with a sleeve patch selected"></button><figcaption>Localization</figcaption></figure>
+<figure><button data-zoom="assets/crop_pipeline_outerwear_crop.jpg"><img loading="lazy" src="assets/crop_pipeline_outerwear_crop.jpg" alt="Corduroy sleeve texture"></button><figcaption>Fabric crop</figcaption></figure></div>
+</div>
+</section>
+<section id="results" class="section tinted"><div class="wrap">
+<div class="eyebrow">Results</div>
+<h2>How well do the simulations <i>match?</i></h2>
+<p class="lead" id="resultSummary" aria-live="polite" aria-atomic="true"></p>
+<div class="tabletop"><div class="tabs" id="metrics" role="group" aria-label="Evaluation setting"><button aria-pressed="true">End-to-end</button><button aria-pressed="false">Physics ablation</button><button aria-pressed="false">Geometry ablation</button></div><label><span class="sr">Motion</span><select id="seq"><option value="3">Average</option><option value="0">Jumping Jack</option><option value="1">Joyful Jump</option><option value="2">Hit Reaction</option></select></label></div>
+<div id="simulationScores">
+<div class="scrollTable"><table><caption id="tableTitle" class="sr">I2G-Dynamics simulation metrics</caption><thead><tr><th scope="col">Method</th><th scope="col">Pairs</th><th scope="col">NMAE ↓</th><th scope="col">CD × 10⁴ ↓</th><th scope="col">IoU ↑</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+<p id="scoreNote" class="note"></p>
+<details><summary>How to read the metrics</summary><p>NMAE measures the absolute error in each of 18 parameters relative to its range on the I2G-Mechanics test set. CD is the symmetric squared Chamfer distance between simulated and reference meshes, multiplied by 10⁴. IoU measures overlap using 1 cm voxels. Lower NMAE and CD and higher IoU indicate better agreement.</p><p>We evaluate Jumping Jack at 24 fps, and Joyful Jump and Hit Reaction at 30 fps. The average gives the three motions equal weight.</p></details>
+</div>
+<div id="geometryScores" hidden>
+<div class="scrollTable"><table>
+<caption class="sr">Geometry ablation on I2G-Dynamics with the same predicted physics</caption>
+<thead><tr><th scope="col">GarmentParticles</th><th scope="col">Sewable patterns ↑</th><th scope="col">Mean mesh CD × 10⁴ ↓</th></tr></thead>
+<tbody><tr><th scope="row">Released</th><td>29 / 40</td><td>140.46</td></tr>
+<tr><th scope="row">Fine-tuned</th><td>40 / 40</td><td>44.81</td></tr></tbody>
+</table></div>
+<p class="note">We average mesh Chamfer distance (CD) over all three motions for the 29 pairs both models could sew. Lower CD indicates a closer match to the ground-truth simulation.</p>
+<details><summary>Reconstruction accuracy on 216 held-out renders</summary>
+<p>Before simulation, we compare the predicted garment particles with the ground truth. Aligning the centroids removes the effect of global translation.</p>
+<div class="scrollTable"><table><caption class="sr">Garment reconstruction errors on 216 appearance-adapted renders</caption>
+<thead><tr><th scope="col">GarmentParticles</th><th scope="col">CD (cm²) ↓</th><th scope="col">RMSE (cm) ↓</th><th scope="col">Aligned CD (cm²) ↓</th><th scope="col">Centroid error (cm) ↓</th></tr></thead>
+<tbody><tr><th scope="row">Released</th><td>16.831</td><td>3.532</td><td>12.313</td><td>7.465</td></tr>
+<tr><th scope="row">Fine-tuned</th><td>9.777</td><td>2.801</td><td>8.526</td><td>5.167</td></tr></tbody>
+</table></div></details>
+</div>
+<div class="findings"><article><h3>Fabric attributes</h3><p>On 236 test images, fine-tuning Qwen3.5-9B raises the share of crops with all three attributes correct from 16.10% to 39.83%.</p></article>
+<article><h3>Sewing patterns</h3><p>Fine-tuning GarmentParticles reduces squared Chamfer distance between garment particles by 41.9% on 216 held-out edited renders. <a href="#i2g-dynamics">See how adaptation affects simulations on I2G-Dynamics.</a></p></article>
+<article><h3>Physical parameters</h3><p>With ground-truth sewing patterns fixed, our parameters yield 34.1% average IoU, compared with 32.9% for ChatGarment and 31.6% for a fixed material.</p></article></div>
+<details><summary>Limitations</summary><p>Image2Garment handles single-layer garments. Visually similar fabrics can behave differently, and predicting the dominant fiber discards information about blends. We evaluate garment dynamics on synthetic garments under controlled motions. The real-world videos provide qualitative comparisons.</p></details>
+</div></section>
+<section id="datasets" class="section wrap">
+<div class="eyebrow">Datasets and benchmark</div>
+<h2>From fabric labels to <i>measurements</i></h2>
+<p class="lead">Fabric attributes connect retail photos to measured fabric properties without requiring paired photos and measurements.</p>
+<div class="dataList">
+<article><h3>I2G-Attributes</h3><strong>2,355 garments</strong><p>We train and evaluate the fabric attribute estimator on this curated subset. The extended set contains 23,259 garment records with fabric labels and retail product links.</p></article>
+<article><h3>I2G-Mechanics</h3><strong>1,361 fabrics</strong><p>Fiber composition, family, and structure paired with 18 measured parameters, including bending stiffness, areal density, and thickness.</p></article>
+</div>
+<section id="i2g-dynamics" aria-labelledby="dynamics-title">
+<h3 id="dynamics-title">I2G-Dynamics</h3>
+<p>We simulate 40 garment–material pairs across three motions. The 36 distinct garments have known sewing patterns, and the 12 material classes have measured physical parameters.</p>
+<p>For the benchmark, GPT Image 2 generates each test image from a synthetic garment render and a photograph of a garment with similar fabric.</p>
+<div class="fabricStory" id="geometry-adaptation">
+<div><h4>Garment geometry adaptation</h4>
+<p>Fine-tuning GarmentParticles increased the number of sewable patterns from <strong>29 to 40</strong> on I2G-Dynamics. <a href="#geometry-ablation">View the geometry ablation</a>.</p>
+<p>To create <strong>26,472 geometry training pairs</strong>, we edit synthetic renders with Qwen-Image-Edit and check the geometry with Qwen3-VL. Each accepted image keeps the original sewing pattern and garment particles.</p></div>
+<figure class="pipeline geometryFigure">
+<button data-zoom="static/images/geometry_adaptation.png" aria-label="Enlarge Figure 4, garment geometry adaptation"><img loading="lazy" width="1800" height="1536" src="static/images/geometry_adaptation.png" alt="A synthetic garment becomes a photorealistic pink dress. Qwen3-VL checks the sleeves, length and silhouette before the edited image is paired with the original sewing pattern."><span class="magnify"><svg><use href="#expand"/></svg></span></button>
+<figcaption>Figure 4 · Preparing training images for GarmentParticles <a href="static/images/geometry_adaptation_col.pdf" target="_blank" rel="noopener">Figure PDF <svg><use href="#out"/></svg></a></figcaption>
+</figure>
+</div>
+</section>
+<div class="release"><span><a href="https://huggingface.co/image2garment/Image2Garment" target="_blank" rel="noopener">Data and models on Hugging Face</a> · <a href="https://github.com/image2garment/Image2Garment" target="_blank" rel="noopener">Code on GitHub</a></span><a href="Image2Garment.pdf#page=13" target="_blank" rel="noopener">Dataset details in the supplement <svg><use href="#out"/></svg></a></div>
+</section>
+<section id="citation" class="section tinted"><div class="wrap">
+<div class="sectionHead"><h2>Citation</h2><button class="pill" id="copyBib"><svg><use href="#copy"/></svg><span>Copy BibTeX</span></button></div>
+<pre tabindex="0"><code id="bib">@inproceedings{can2027image2garment,
+  title = {{Image2Garment}: Simulation-Ready Garment Generation from a Single Image},
+  author = {Can, Selim Emir and Ackermann, Jan and Nakayama, Kiyohiro and
+            Liu, Ruofan and Wu, Tong and Zheng, Yang and Bertiche, Hugo and
+            Chai, Menglei and Beeler, Thabo and Wetzstein, Gordon},
+  booktitle = {International Conference on 3D Vision (3DV)},
+  year = {2027},
+  url = {https://image2garment.github.io/}
+}</code></pre>
+<div id="references"><h3>References</h3><ol>
+<li id="ref1">Kiyohiro Nakayama et al. <em>AIpparel: A Multimodal Foundation Model for Digital Garments.</em> CVPR, 2025.</li>
+<li id="ref2">Siyuan Bian et al. <em>ChatGarment: Garment Estimation, Generation and Editing via Large Language Models.</em> CVPR, 2025.</li>
+<li id="ref3">Kiyohiro Nakayama et al. <em>Garment Particles: A 2D–3D Symmetric Garment Representation for Generation and Editing.</em> SIGGRAPH, 2026.</li>
+</ol></div>
+<details><summary>Acknowledgements</summary><p>We thank LVMH for partial support of this work. Kiyohiro Nakayama received support through an NSF Graduate Research Fellowship. We also acknowledge JST ASPIRE under Grant No. JPMJAP2404 and Stanford’s Marlowe cluster for training and evaluation resources.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><span>Original project page based on <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="zoom"><div class="tools"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></div><div id="scene"></div></dialog>
+</body></html>
